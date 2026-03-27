@@ -1,0 +1,204 @@
+@import "tailwindcss";
+
+/* Font imports */
+@font-face {
+  font-family: "Sofia Pro";
+  src: url("/fonts/Sofia Pro Light Az.otf") format("opentype");
+  font-weight: 300;
+}
+
+@font-face {
+  font-family: "Sofia Pro";
+  src: url("/fonts/Sofia Pro Regular Az.otf") format("opentype");
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Sofia Pro";
+  src: url("/fonts/Sofia Pro Medium Az.otf") format("opentype");
+  font-weight: 500;
+}
+
+@font-face {
+  font-family: "Sofia Pro";
+  src: url("/fonts/Sofia Pro Semi Bold Az.otf") format("opentype");
+  font-weight: 600;
+}
+
+@font-face {
+  font-family: "Monument Extended";
+  src: url("/fonts/MonumentExtended-Regular.otf") format("opentype");
+  font-weight: 400;
+}
+
+@theme {
+  /* OPUS Brand Colors */
+  --color-opus-gold: #D4A957;
+  --color-opus-dark: #0F0F0F;
+  --color-opus-light: #F5F5F5;
+  --color-opus-accent: #1A1A1A;
+
+  /* Dark theme */
+  --color-dark-bg: #0F0F0F;
+  --color-dark-surface: #1A1A1A;
+  --color-dark-card: #262626;
+  --color-dark-border: #333333;
+  --color-dark-border-hover: #404040;
+
+  /* Accent colors */
+  --color-primary: #D4A957;
+  --color-primary-light: #E5B968;
+  --color-primary-dim: rgba(212, 169, 87, 0.15);
+  --color-secondary: #8B7355;
+
+  /* Text */
+  --color-text-white: #ffffff;
+  --color-text-light: #e5e5e5;
+  --color-text-muted: #888888;
+  --color-text-dim: #555555;
+
+  --font-display: "Monument Extended", sans-serif;
+  --font-body: "Sofia Pro", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  background-color: var(--color-dark-bg);
+  color: var(--color-text-light);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+p {
+  font-family: var(--font-body);
+  font-weight: 400;
+}
+
+/* Gradient text utilities */
+.text-gradient {
+  background: linear-gradient(135deg, #ffffff 0%, #E5B968 50%, #D4A957 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-gold {
+  background: linear-gradient(135deg, #D4A957 0%, #E5B968 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Glow effects */
+.glow-gold {
+  box-shadow: 0 0 60px rgba(212, 169, 87, 0.25), 0 0 120px rgba(212, 169, 87, 0.1);
+}
+
+/* Card hover glow */
+.card-glow {
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.card-glow::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(212, 169, 87, 0.2), transparent 50%, rgba(139, 115, 85, 0.1));
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: -1;
+}
+
+.card-glow:hover::before {
+  opacity: 1;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pulse-gold {
+  0%, 100% {
+    box-shadow: 0 0 40px rgba(212, 169, 87, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 60px rgba(212, 169, 87, 0.4);
+  }
+}
+
+@keyframes scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+.animate-slide-in-left {
+  animation: slideInLeft 0.6s ease-out;
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 0.6s ease-out;
+}
+
+.animate-pulse-gold {
+  animation: pulse-gold 3s ease-in-out infinite;
+}
+
+/* Subtle grid pattern */
+.bg-grid {
+  background-image:
+    linear-gradient(rgba(212, 169, 87, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(212, 169, 87, 0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* Smooth transitions */
+* {
+  @apply transition-colors duration-200;
+}
